@@ -1,16 +1,31 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 import SlickSlider from "react-slick";
 const Slider = SlickSlider.default || SlickSlider;
-import list from "../../public/list.json";
 import Cards from "./Cards";
+import axios from "axios";
 
 function Freebook() {
-  const filterData = list.filter(
+  const [books, setBooks] = useState([]);
+
+  useEffect(() => {
+    const getBook = async () => {
+      try {
+        const res = await axios.get("http://localhost:4001/book");
+        setBooks(res.data);
+      } catch (error) {
+        console.log(error);
+      }
+    };
+
+    getBook();
+  }, []);
+  const filterData = books.filter(
     (data) => data.price?.toLowerCase() === "free",
   );
+
   var settings = {
     dots: true,
     infinite: false,

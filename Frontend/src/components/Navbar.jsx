@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from "react";
 import Login from "./Login";
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/AutherProvider";
+import Logout from "./Logout";
 
 function Navbar() {
+  const [authUser, setAuthUser] = useAuth();
   const [theme, setTheme] = useState(localStorage.getItem("theme") || "light");
 
   const element = document.documentElement;
@@ -151,17 +154,25 @@ text-base-content
 
             {/* LOGIN */}
 
-            <a
-              className="
+            {authUser ? (
+              <Logout />
+            ) : (
+              <>
+                <a
+                  className="
+        bg-white dark:text-white
+        text-black dark:bg-black
+        p-2 rounded-md m-2 cursor-pointer"
+                  onClick={() =>
+                    document.getElementById("my_modal_3").showModal()
+                  }
+                >
+                  Login
+                </a>
 
-              bg-white dark:text-white
-              text-white dark:bg-black
-              p-2 rounded-md m-2 cursor-pointer"
-              onClick={() => document.getElementById("my_modal_3").showModal()}
-            >
-              Login
-            </a>
-            <Login />
+                <Login />
+              </>
+            )}
           </div>
         </div>
 
